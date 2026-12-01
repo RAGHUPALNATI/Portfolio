@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { formatDate, getPost, getPosts } from "@/lib/blog";
 import { site } from "@/config/site";
+import PostList, { PostCover } from "@/components/post-list";
 
 // every post is prerendered at build time, so a blocking route is fine here
 export const instant = false;
@@ -28,12 +29,18 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const data = await getPost(slug);
   if (!data) notFound();
   const { post, html } = data;
+  const more = getPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
 
   return (
     <article className="pt-12 sm:pt-16">
       <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" /> All posts
       </Link>
+      <div className="mt-6">
+        <PostCover post={post} big />
+      </div>
       <header className="mt-8 border-b border-line pb-8">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
           <time>{formatDate(post.date)}</time>
@@ -58,6 +65,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </a>.
         </p>
       </footer>
+      {more.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-4 text-lg font-bold tracking-tight">Keep reading</h2>
+          <PostList posts={more} />
+        </section>
+      )}
     </article>
   );
 }

@@ -16,6 +16,9 @@ export type Post = {
   tags: string[];
   readingTime: number; // minutes
   draft: boolean;
+  category: string; // Life, Startup, Tech, Freelance…
+  emoji: string; // shown big on the cover
+  color: string; // cover colour name, see post-list.tsx
 };
 
 function read(file: string) {
@@ -30,6 +33,9 @@ function read(file: string) {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     readingTime: Math.max(1, Math.round(words / 220)),
     draft: Boolean(data.draft),
+    category: String(data.category ?? "Tech"),
+    emoji: String(data.emoji ?? "📝"),
+    color: String(data.color ?? "violet"),
   };
   return { post, content };
 }
@@ -53,10 +59,4 @@ export async function getPost(slug: string) {
   return { post, html };
 }
 
-export function formatDate(d: string) {
-  return new Date(d + "T00:00:00").toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+export { formatDate } from "./date";

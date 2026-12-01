@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ChevronDown, Globe } from "lucide-react";
 import { experience } from "@/config/site";
+import { StackChips } from "./skill-chip";
 
 export default function Experience() {
   return (
@@ -35,12 +36,8 @@ export default function Experience() {
             <p className="mb-3 text-sm text-muted sm:hidden">
               {x.when} · {x.where}
             </p>
-            <div className="mb-3 flex flex-wrap gap-1.5">
-              {x.stack.map((s) => (
-                <span key={s} className="rounded-md border border-line bg-card px-2 py-0.5 text-xs">
-                  {s}
-                </span>
-              ))}
+            <div className="mb-3">
+              <StackChips stack={x.stack} />
             </div>
             <ul className="space-y-2 text-sm leading-relaxed text-muted">
               {x.points.map((p) => (

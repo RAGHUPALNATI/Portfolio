@@ -2,6 +2,9 @@
 title: "What it actually takes to put an app on the Play Store"
 summary: "Signing keys, closed testing with 12 testers for 14 days, a delete-account page — the parts of publishing PillionGo nobody told me about."
 date: 2026-11-28
+category: Startup
+emoji: "🚀"
+color: emerald
 tags: [android, flutter, play-store]
 ---
 

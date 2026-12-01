@@ -4,14 +4,15 @@
 export const site = {
   name: "Raghu Varma",
   fullName: "Palnati Raghu Varma",
-  role: "Android & Backend Developer",
+  role: "Software & Backend Developer",
   url: "https://raghuvarma.vercel.app", // change after your first Vercel deploy
   location: "Punjab, India · works remotely",
   tagline:
-    "I build Android apps and the backends behind them — from the first API to the Play Store release.",
+    "I'm a software developer who builds Android apps, websites and the backends behind them — and runs them in production. My startup PillionGo is live at pilliongo.in.",
   about: [
-    "I'm a Computer Science (AI & ML) student at Lovely Professional University who likes shipping real things. My biggest one so far is PillionGo — a student ride-sharing platform I built end-to-end: the Flutter Android app, the Spring Boot backend, and the Next.js website at pilliongo.in.",
-    "I take on freelance work and I'm open to internships and full-time roles. If you need an app taken from idea to Play Store, or a solid API behind your product, let's talk.",
+    "I'm a software developer and a Computer Science (AI & ML) student at Lovely Professional University. I like building things people actually use — not demos.",
+    "My biggest one is PillionGo, a ride-sharing startup I founded and built alone: the Android app on Google Play, the Spring Boot backend on Azure at api.pilliongo.in, and the website on Vercel at pilliongo.in. It's a production app with real users, push notifications, chat, live location and an admin portal.",
+    "I take on freelance work and I'm open to full-time roles. If you need an app taken from idea to the Play Store, a solid API behind your product, or a website on your own domain — let's talk.",
   ],
   availability: {
     open: true,
@@ -49,43 +50,49 @@ export const services = [
   },
 ] as const;
 
+// Flagship project — shown as a big case-study card on /projects.
+export const pilliongo = {
+  name: "PillionGo",
+  logo: "/projects/pilliongo.png",
+  tagline: "Ride-sharing startup — live in production",
+  summary:
+    "PillionGo is a real ride-sharing startup from India. People who are already driving somewhere share their empty seats, and passengers split the fuel cost. It's for everyone — daily commuters, office-goers, travellers and students — not only one campus. I founded it and built every part myself.",
+  live: [
+    { what: "Website", where: "pilliongo.in", host: "Vercel", href: "https://pilliongo.in", icon: "vercel" },
+    { what: "API", where: "api.pilliongo.in", host: "Microsoft Azure VM", href: "https://api.pilliongo.in/health", icon: "azure" },
+    {
+      what: "Android app",
+      where: "Google Play",
+      host: "in.pilliongo.app",
+      href: "https://play.google.com/store/apps/details?id=in.pilliongo.app",
+      icon: "googleplay",
+    },
+  ],
+  features: [
+    "Offer a ride or find one — instant and scheduled rides on OpenStreetMap maps",
+    "Google sign-in, profiles, vehicles and verified driver documents",
+    "Price offers, booking, ride status from accept → start → complete → paid",
+    "In-app chat and push notifications (Firebase Cloud Messaging)",
+    "Live location during a ride, SOS button, ratings and reviews",
+    "Admin portal: suspend users, review documents and reports, announcements, pricing and app controls, audit log",
+  ],
+  engineering: [
+    "Java 21 + Spring Boot REST API, 300+ automated tests",
+    "TiDB (MySQL) with Flyway migrations",
+    "Supabase auth — every request's JWT checked against Supabase's keys",
+    "Road routes via OpenRouteService / OSRM with daily budgets",
+    "Scheduled jobs that expire stale requests and auto-complete old rides",
+    "Signed Android releases through Play Console, closed testing and rolling updates",
+  ],
+  stack: ["flutter", "dart", "java", "spring", "mysql", "supabase", "firebase", "azure", "nextjs", "vercel"],
+  links: [
+    { label: "Visit pilliongo.in", href: "https://pilliongo.in" },
+    { label: "Google Play", href: "https://play.google.com/store/apps/details?id=in.pilliongo.app" },
+    { label: "Backend code", href: "https://github.com/RAGHUPALNATI/pilliongo-backend" },
+  ],
+};
+
 export const projects = [
-  {
-    title: "PillionGo — Android App",
-    when: "Nov 2026",
-    image: "/projects/pilliongo.png",
-    summary:
-      "Student ride-sharing app on Google Play. Riders and drivers sign up, post and book rides, join pre-planned rides, and track live ride status.",
-    points: [
-      "Rider and driver flows in Flutter with live ride-status tracking",
-      "Integrated with the Spring Boot REST backend",
-      "Owned the release: signed AAB, Play Console listing, rolling updates",
-    ],
-    stack: ["Flutter", "Dart", "REST APIs", "Google Play"],
-    links: [
-      { label: "Play Store", href: "https://play.google.com/store/apps/details?id=in.pilliongo.app" },
-      { label: "GitHub", href: "https://github.com/RAGHUPALNATI/pilliongoApp" },
-    ],
-    featured: true,
-  },
-  {
-    title: "PillionGo — Backend & Web",
-    when: "Sep 2026",
-    image: "/projects/pilliongo.png",
-    summary:
-      "The Spring Boot backend powering both the app and the Next.js website at pilliongo.in, used by 100+ students.",
-    points: [
-      "Controller–Service–Repository REST APIs with role-based Spring Security",
-      "Email OTP verification, JPA/Hibernate over MySQL",
-      "Scheduled job that auto-expires stale rides to keep rider & driver views in sync",
-    ],
-    stack: ["Java", "Spring Boot", "Spring Security", "MySQL", "Next.js"],
-    links: [
-      { label: "Live", href: "https://pilliongo.in" },
-      { label: "Backend", href: "https://github.com/RAGHUPALNATI/pilliongo-backend" },
-    ],
-    featured: true,
-  },
   {
     title: "SeatLock — Ticket Booking Backend",
     when: "Jul 2025",
@@ -97,9 +104,17 @@ export const projects = [
       "Events, shows and seats modelled in PostgreSQL",
       "Optimistic locking + Redis TTL locks for seat holds",
     ],
-    stack: ["Java 21", "Spring Boot", "JWT", "PostgreSQL", "Redis"],
+    stack: ["java", "spring", "postgresql", "redis"],
     links: [{ label: "GitHub", href: "https://github.com/raghupalnati" }],
-    featured: false,
+  },
+  {
+    title: "This portfolio",
+    when: "Dec 2026",
+    image: null,
+    summary: "The site you're on — Next.js 16 with a Markdown blog, a pixel-art me and a cat that chases your cursor.",
+    points: [],
+    stack: ["nextjs", "react", "typescript", "tailwind", "vercel"],
+    links: [{ label: "Home", href: "/" }],
   },
 ];
 
@@ -113,21 +128,90 @@ export const experience = [
     where: "India (Remote)",
     current: true,
     website: "https://pilliongo.in",
-    stack: ["Flutter", "Dart", "Next.js", "Spring Boot", "MySQL", "Vercel"],
+    stack: ["flutter", "spring", "nextjs", "azure", "vercel", "supabase", "firebase"],
     points: [
-      "Founded PillionGo, a ride-sharing platform for students — drivers share empty seats, passengers split the cost.",
-      "Built and published the Android app on Google Play (Flutter): sign-up, posting and booking rides, pre-planned rides and live ride status.",
-      "Built the website at pilliongo.in (Next.js, on Vercel) with separate passenger and driver dashboards — used by 100+ students.",
-      "Wrote the Spring Boot backend behind both: REST APIs, role-based Spring Security, email OTP and MySQL.",
-      "Handle releases end to end: signed AAB builds, Play Console listing, closed testing and rolling updates.",
+      "Founded PillionGo, a production ride-sharing startup for everyone — commuters, office-goers, travellers and students. Drivers share empty seats, passengers split the cost.",
+      "It's live: website at pilliongo.in (Vercel), API at api.pilliongo.in (Spring Boot on a Microsoft Azure VM), and the Android app on Google Play.",
+      "Built the Flutter Android app: Google sign-in, instant and scheduled rides on maps, price offers, in-app chat, push notifications, live location, SOS and ratings.",
+      "Wrote the backend: Java 21 + Spring Boot, TiDB (MySQL) with Flyway, Supabase auth, Firebase push, road routing, scheduled jobs — 300+ automated tests.",
+      "Built an admin portal to run the business: user suspension, driver document checks, reports, announcements, pricing and app controls.",
+      "Own the whole release cycle: domain and DNS, server setup and security updates, signed builds, Play Console testing and rolling updates.",
     ],
   },
 ];
-export const skills: Record<string, string[]> = {
-  Languages: ["Java", "Dart", "SQL", "Python"],
-  Mobile: ["Flutter", "Android Studio", "Gradle", "Play Console"],
-  Backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "REST APIs"],
-  "Data & Tools": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Docker", "Kubernetes", "Git", "Postman"],
+
+// Skills: `icon` is a file in /public/skills (no icon → a small dot is shown).
+export type Skill = { name: string; icon?: string };
+export const skills: Record<string, Skill[]> = {
+  Languages: [
+    { name: "Java", icon: "java" },
+    { name: "Dart", icon: "dart" },
+    { name: "TypeScript", icon: "typescript" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "Python", icon: "python" },
+    { name: "SQL" },
+  ],
+  Apps: [
+    { name: "Flutter", icon: "flutter" },
+    { name: "Android", icon: "android" },
+    { name: "Android Studio", icon: "androidstudio" },
+    { name: "Gradle", icon: "gradle" },
+    { name: "Play Console", icon: "googleplay" },
+  ],
+  Backend: [
+    { name: "Spring Boot", icon: "spring" },
+    { name: "Spring Security", icon: "spring" },
+    { name: "Hibernate / JPA", icon: "hibernate" },
+    { name: "Maven", icon: "maven" },
+    { name: "REST APIs" },
+    { name: "JWT auth" },
+  ],
+  Web: [
+    { name: "Next.js", icon: "nextjs" },
+    { name: "React", icon: "react" },
+    { name: "Tailwind CSS", icon: "tailwind" },
+  ],
+  Databases: [
+    { name: "MySQL", icon: "mysql" },
+    { name: "TiDB" },
+    { name: "PostgreSQL", icon: "postgresql" },
+    { name: "MongoDB", icon: "mongodb" },
+    { name: "Redis", icon: "redis" },
+  ],
+  "Cloud & DevOps": [
+    { name: "Microsoft Azure", icon: "azure" },
+    { name: "Vercel", icon: "vercel" },
+    { name: "Supabase", icon: "supabase" },
+    { name: "Firebase", icon: "firebase" },
+    { name: "Cloudflare", icon: "cloudflare" },
+    { name: "Docker", icon: "docker" },
+    { name: "Kubernetes", icon: "kubernetes" },
+    { name: "Linux servers" },
+  ],
+  Tools: [
+    { name: "Git", icon: "git" },
+    { name: "GitHub", icon: "github" },
+    { name: "Postman", icon: "postman" },
+  ],
+};
+
+// icon key → display name, for stack chips
+export const stackNames: Record<string, string> = {
+  flutter: "Flutter",
+  dart: "Dart",
+  java: "Java",
+  spring: "Spring Boot",
+  mysql: "TiDB / MySQL",
+  postgresql: "PostgreSQL",
+  redis: "Redis",
+  supabase: "Supabase",
+  firebase: "Firebase",
+  azure: "Azure",
+  nextjs: "Next.js",
+  react: "React",
+  typescript: "TypeScript",
+  tailwind: "Tailwind",
+  vercel: "Vercel",
 };
 
 export const certifications = [

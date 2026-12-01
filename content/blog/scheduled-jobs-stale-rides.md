@@ -2,6 +2,9 @@
 title: "Keeping ride status honest with one scheduled job"
 summary: "Ride requests nobody accepted were sitting around forever. A tiny Spring @Scheduled job fixed it — here's the code and what I learned."
 date: 2026-10-05
+category: Tech
+emoji: "⏱️"
+color: sky
 tags: [spring-boot, pilliongo, backend]
 ---
 

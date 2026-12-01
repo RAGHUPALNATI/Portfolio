@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download, Globe, Mail, MapPin, Rocket, Server, Smartphone, Award } from "lucide-react";
-import { site, services, projects, skills, certifications } from "@/config/site";
+import { site, services, skills, certifications } from "@/config/site";
+import { SkillChip } from "@/components/skill-chip";
 import { getPosts } from "@/lib/blog";
 import Section from "@/components/section";
 import Quote from "@/components/quote";
@@ -16,7 +16,7 @@ const serviceIcons = { smartphone: Smartphone, server: Server, globe: Globe, roc
 const social = "grid size-8 place-items-center rounded-md text-muted hover:bg-accent-soft hover:text-fg transition-colors";
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
+  const posts = getPosts().slice(0, 4);
 
   return (
     <>
@@ -52,6 +52,15 @@ export default function Home() {
           <span className="inline-flex items-center gap-1.5 text-muted">
             <MapPin className="size-3.5" /> {site.location}
           </span>
+          <a
+            href="https://pilliongo.in"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-muted hover:text-fg"
+          >
+            <Rocket className="size-3.5" /> Building PillionGo — live at pilliongo.in
+            <ArrowUpRight className="size-3" />
+          </a>
         </div>
 
         <div className="rise mt-5 flex flex-wrap items-center gap-2" style={{ animationDelay: "140ms" }}>
@@ -84,50 +93,9 @@ export default function Home() {
       {/* ───────── Experience ───────── */}
       <Section id="work" eyebrow="Featured" title="Experience">
         <Experience />
-      </Section>
-
-      {/* ───────── Projects ───────── */}
-      <Section id="projects" eyebrow="Featured" title="Projects">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
-            <article key={p.title} className="flex flex-col rounded-xl border border-line bg-card p-4 transition-colors hover:border-muted/50">
-              <div className="flex items-center gap-3">
-                {p.image ? (
-                  <Image src={p.image} alt="" width={36} height={36} className="rounded-lg" />
-                ) : (
-                  <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-soft font-bold text-accent">
-                    {p.title[0]}
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <h3 className="truncate font-semibold leading-tight">{p.title}</h3>
-                  <p className="text-xs text-muted">{p.when}</p>
-                </div>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{p.summary}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {p.stack.map((s) => (
-                  <span key={s} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px]">
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-auto flex flex-wrap gap-3 pt-4">
-                {p.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 text-sm font-medium hover:underline underline-offset-4"
-                  >
-                    {l.label} <ArrowUpRight className="size-3.5" />
-                  </a>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+        <Link href="/projects" className="mt-5 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+          See the full PillionGo case study and other projects <ArrowRight className="size-3.5" />
+        </Link>
       </Section>
 
       {/* ───────── About ───────── */}
@@ -170,15 +138,13 @@ export default function Home() {
 
       {/* ───────── Skills ───────── */}
       <Section id="skills" eyebrow="Toolbox" title="Skills & certifications">
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {Object.entries(skills).map(([group, list]) => (
             <div key={group} className="flex flex-col gap-1.5 sm:flex-row sm:gap-5">
               <p className="w-28 shrink-0 pt-1 text-sm text-muted">{group}</p>
               <div className="flex flex-wrap gap-1.5">
                 {list.map((s) => (
-                  <span key={s} className="rounded-md border border-line bg-card px-2 py-0.5 text-sm">
-                    {s}
-                  </span>
+                  <SkillChip key={s.name} skill={s} />
                 ))}
               </div>
             </div>

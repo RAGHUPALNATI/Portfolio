@@ -2,6 +2,9 @@
 title: "How SeatLock stops two people booking the same seat"
 summary: "Optimistic locking in the database plus short Redis locks for seat holds — a simple setup that handles the classic double-booking race."
 date: 2025-08-10
+category: Tech
+emoji: "🎟️"
+color: violet
 tags: [spring-boot, redis, backend]
 ---
 
