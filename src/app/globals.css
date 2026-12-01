@@ -74,8 +74,21 @@ body {
 }
 .fade { animation: fade 0.5s ease both; }
 
+/* pixel cat: breathing while asleep + floating z */
+@keyframes cat-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.06); }
+}
+.cat-breathe { transform-origin: bottom; animation: cat-breathe 2.4s ease-in-out infinite; }
+@keyframes cat-z {
+  0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, -10px) scale(1.2); }
+}
+.cat-z { animation: cat-z 2.2s ease-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .rise, .fade, .ping-slow { animation: none; }
+  .rise, .fade, .ping-slow, .cat-breathe, .cat-z { animation: none; }
 }
 
 /* blog article typography */
