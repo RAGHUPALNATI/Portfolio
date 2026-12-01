@@ -5,7 +5,7 @@ export const site = {
   name: "Raghu Varma",
   fullName: "Palnati Raghu Varma",
   role: "Software & Backend Developer",
-  url: "https://raghuvarma.vercel.app", // change after your first Vercel deploy
+  url: "https://raghupalnati.vercel.app", // change if you add your own domain
   location: "Punjab, India · works remotely",
   tagline:
     "Yo, I'm Raghu (aka Maxx). Full-stack dev and AI agent builder turning caffeine and Spring Boot into actual live products. I build apps, break backends, fix them, and push to prod — like my startup PillionGo at pilliongo.in.",
