@@ -46,7 +46,7 @@ function CatToggle() {
         setOn(next);
         window.dispatchEvent(new Event(CAT_EVENT));
       }}
-      className={`${iconBtn} hidden sm:grid ${on ? "" : "opacity-50"}`}
+      className={`${iconBtn} ${on ? "" : "opacity-50"}`}
     >
       <CatIcon className="size-4" />
     </button>
