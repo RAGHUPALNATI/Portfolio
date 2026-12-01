@@ -8,7 +8,7 @@ export const site = {
   url: "https://raghuvarma.vercel.app", // change after your first Vercel deploy
   location: "Punjab, India · works remotely",
   tagline:
-    "I'm a software developer who builds Android apps, websites and the backends behind them — and runs them in production. My startup PillionGo is live at pilliongo.in.",
+    "Yo, I'm Raghu (aka Maxx). Full-stack dev and AI agent builder turning caffeine and Spring Boot into actual live products. I build apps, break backends, fix them, and push to prod — like my startup PillionGo at pilliongo.in.",
   about: [
     "I'm a software developer and a Computer Science (AI & ML) student at Lovely Professional University. I like building things people actually use — not demos.",
     "My biggest one is PillionGo, a ride-sharing startup I founded and built alone: the Android app on Google Play, the Spring Boot backend on Azure at api.pilliongo.in, and the website on Vercel at pilliongo.in. It's a production app with real users, push notifications, chat, live location and an admin portal.",
