@@ -5,6 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { formatDate, getPost, getPosts } from "@/lib/blog";
 import { site } from "@/config/site";
 
+// every post is prerendered at build time, so a blocking route is fine here
+export const instant = false;
+
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
 }
@@ -40,7 +43,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <span key={t} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-accent">#{t}</span>
           ))}
         </div>
-        <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">{post.title}</h1>
+        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
         <p className="mt-4 text-lg text-muted">{post.summary}</p>
       </header>
       <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: html }} />

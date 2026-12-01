@@ -24,7 +24,7 @@ export default function CommandMenu({ open, onClose }: { open: boolean; onClose:
     const ext = (href: string) => () => { window.open(href, "_blank", "noopener"); onClose(); };
     return [
       { group: "Go to", label: "Home", icon: <Home />, run: go("/") },
-      { group: "Go to", label: "Work & journey", icon: <Briefcase />, run: go("/#work") },
+      { group: "Go to", label: "Experience", icon: <Briefcase />, run: go("/#work") },
       { group: "Go to", label: "Projects", icon: <FolderGit2 />, run: go("/#projects") },
       { group: "Go to", label: "Blog", icon: <PenLine />, run: go("/blog") },
       { group: "Go to", label: "Hire me / Contact", icon: <Mail />, run: go("/#contact") },

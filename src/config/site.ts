@@ -103,37 +103,26 @@ export const projects = [
   },
 ];
 
-export const journey = [
+// Work experience — shown as rows with logo, dates and expandable details.
+export const experience = [
   {
-    title: "Founder & Developer, PillionGo",
-    place: "Independent",
-    when: "Sep 2026 — Now",
-    body: "Built and run a student ride-sharing platform: Android app on Play Store, Spring Boot backend, web app on pilliongo.in.",
+    company: "PillionGo",
+    logo: "/projects/pilliongo.png",
+    role: "Founder & Developer",
+    when: "Sep 2026 — Present",
+    where: "India (Remote)",
     current: true,
-  },
-  {
-    title: "Java Backend Summer Training",
-    place: "SeatLock project",
-    when: "Jul 2025",
-    body: "Built a booking backend with Spring Boot, JWT, PostgreSQL and Redis locks in a one-month sprint.",
-    current: false,
-  },
-  {
-    title: "3rd Rank — Code-A-Hunt Hackathon",
-    place: "Coding Blocks, LPU",
-    when: "2025",
-    body: "24-hour hackathon. Placed third.",
-    current: false,
-  },
-  {
-    title: "B.Tech, Computer Science (AI & ML)",
-    place: "Lovely Professional University",
-    when: "Aug 2023 — Now",
-    body: "Studying CSE with a focus on AI & ML.",
-    current: false,
+    website: "https://pilliongo.in",
+    stack: ["Flutter", "Dart", "Next.js", "Spring Boot", "MySQL", "Vercel"],
+    points: [
+      "Founded PillionGo, a ride-sharing platform for students — drivers share empty seats, passengers split the cost.",
+      "Built and published the Android app on Google Play (Flutter): sign-up, posting and booking rides, pre-planned rides and live ride status.",
+      "Built the website at pilliongo.in (Next.js, on Vercel) with separate passenger and driver dashboards — used by 100+ students.",
+      "Wrote the Spring Boot backend behind both: REST APIs, role-based Spring Security, email OTP and MySQL.",
+      "Handle releases end to end: signed AAB builds, Play Console listing, closed testing and rolling updates.",
+    ],
   },
 ];
-
 export const skills: Record<string, string[]> = {
   Languages: ["Java", "Dart", "SQL", "Python"],
   Mobile: ["Flutter", "Android Studio", "Gradle", "Play Console"],

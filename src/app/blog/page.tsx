@@ -11,8 +11,8 @@ export default function BlogPage() {
   const posts = getPosts();
   return (
     <div className="pt-16 sm:pt-20">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Writing</p>
-      <h1 className="mt-2 font-serif text-5xl tracking-tight">Blog</h1>
+      <p className="text-xs text-muted">Writing</p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight">Blog</h1>
       <p className="mt-4 max-w-lg text-muted">
         What I learn while building — Android, Flutter, Spring Boot, and getting apps into people&apos;s hands.
       </p>

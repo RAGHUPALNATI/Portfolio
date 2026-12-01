@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Hanken_Grotesk, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { site } from "@/config/site";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistSans = Hanken_Grotesk({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({
   variable: "--font-instrument",
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <div className="backdrop pointer-events-none fixed inset-x-0 top-0 h-[420px] -z-10" />
           <Navbar />
-          <main className="mx-auto w-full max-w-3xl flex-1 px-5 sm:px-6">{children}</main>
+          <main className="mx-auto w-full max-w-2xl flex-1 px-5">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

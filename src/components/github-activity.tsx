@@ -22,11 +22,12 @@ async function load(): Promise<{ total: number; days: Day[] } | null> {
 
 const shades = [
   "bg-line",
-  "bg-accent/30",
-  "bg-accent/55",
-  "bg-accent/80",
-  "bg-accent",
+  "bg-emerald-500/30",
+  "bg-emerald-500/55",
+  "bg-emerald-500/80",
+  "bg-emerald-500",
 ];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default async function GitHubActivity() {
   const data = await load();
@@ -42,8 +43,26 @@ export default async function GitHubActivity() {
   }
   if (week.length) weeks.push(week);
 
+  // month label above the first week that starts a new month
+  const labels = weeks.map((w, i) => {
+    const first = w.find(Boolean);
+    if (!first) return "";
+    const m = Number(first.date.slice(5, 7)) - 1;
+    const prev = i > 0 ? weeks[i - 1].find(Boolean) : null;
+    return !prev || Number(prev.date.slice(5, 7)) - 1 !== m ? MONTHS[m] : "";
+  });
+
   return (
-    <div className="rounded-2xl border border-line bg-card p-5">
+    <div className="rounded-xl border border-line bg-card p-4 sm:p-5">
+      <p className="mb-3 text-sm font-semibold">Total: {data.total} contributions</p>
+      <div
+        className="mb-1 grid w-full gap-[2px] text-[10px] text-muted sm:gap-[3px]"
+        style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+      >
+        {labels.map((l, i) => (
+          <span key={i} className="overflow-visible whitespace-nowrap">{i > 0 && i < weeks.length - 2 ? l : ""}</span>
+        ))}
+      </div>
       <div
         className="grid w-full gap-[2px] sm:gap-[3px]"
         style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
@@ -65,10 +84,7 @@ export default async function GitHubActivity() {
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between text-xs text-muted">
-        <span>
-          <strong className="text-fg">{data.total}</strong> contributions in the last year
-        </span>
+      <div className="mt-3 flex items-center justify-end text-xs text-muted">
         <span className="flex items-center gap-1">
           Less {shades.map((s) => <span key={s} className={`size-[10px] rounded-[2px] ${s}`} />)} More
         </span>
