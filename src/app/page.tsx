@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download, Globe, Mail, MapPin, Rocket, Server, Smartphone, Award } from "lucide-react";
-import { site, services, skills, certifications } from "@/config/site";
+import { ArrowRight, ArrowUpRight, Download, Globe, Mail, MapPin, Rocket, Server, Smartphone } from "lucide-react";
+import { site, services, skills } from "@/config/site";
 import { SkillChip } from "@/components/skill-chip";
 import { getPosts } from "@/lib/blog";
 import Section from "@/components/section";
 import Quote from "@/components/quote";
 import PostList from "@/components/post-list";
-import GitHubActivity from "@/components/github-activity";
 import CopyEmail, { CopyEmailIcon } from "@/components/copy-email";
 import Experience from "@/components/experience";
 import { Avatar } from "@/components/pixel";
@@ -137,7 +136,7 @@ export default function Home() {
       </Section>
 
       {/* ───────── Skills ───────── */}
-      <Section id="skills" eyebrow="Toolbox" title="Skills & certifications">
+      <Section id="skills" eyebrow="Toolbox" title="Skills">
         <div className="space-y-3.5">
           {Object.entries(skills).map(([group, list]) => (
             <div key={group} className="flex flex-col gap-1.5 sm:flex-row sm:gap-5">
@@ -150,32 +149,9 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-          {certifications.map((c) => (
-            <li key={c.title} className="flex items-start gap-3 rounded-lg border border-line p-3">
-              <Award className="mt-0.5 size-4 shrink-0 text-muted" />
-              <div>
-                <p className="text-sm font-medium leading-snug">{c.title}</p>
-                <p className="text-xs text-muted">
-                  {c.by} · {c.when}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* ───────── GitHub ───────── */}
-      <Section
-        title="GitHub Activity"
-        eyebrow={`@${site.socials.githubUser}'s coding over the past year`}
-        action={
-          <a href={site.socials.github} target="_blank" rel="noreferrer" className="text-sm text-muted hover:text-fg">
-            View profile ↗
-          </a>
-        }
-      >
-        <GitHubActivity />
+        <Link href="/projects#extras" className="mt-5 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+          Certifications and GitHub activity <ArrowRight className="size-3.5" />
+        </Link>
       </Section>
 
       {/* ───────── Blog ───────── */}

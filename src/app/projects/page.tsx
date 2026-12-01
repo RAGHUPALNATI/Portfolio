@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Check, Cpu, Sparkles } from "lucide-react";
-import { pilliongo, projects } from "@/config/site";
+import { ArrowUpRight, Award, Check, Cpu, Sparkles } from "lucide-react";
+import { certifications, pilliongo, projects, site } from "@/config/site";
 import { StackChips } from "@/components/skill-chip";
+import GitHubActivity from "@/components/github-activity";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -165,6 +166,38 @@ export default function ProjectsPage() {
             </div>
           </article>
         ))}
+      </div>
+
+      {/* ───────── Extras: certifications + GitHub ───────── */}
+      <div id="extras" className="mt-16 scroll-mt-20 border-t border-line pt-12">
+        <p className="text-xs text-muted">Beyond the projects</p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight">Certifications</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {certifications.map((c) => (
+            <li key={c.title} className="flex items-start gap-3 rounded-lg border border-line bg-card p-3">
+              <Award className="mt-0.5 size-4 shrink-0 text-muted" />
+              <div>
+                <p className="text-sm font-medium leading-snug">{c.title}</p>
+                <p className="text-xs text-muted">
+                  {c.by} · {c.when}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-12 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs text-muted">@{site.socials.githubUser}&apos;s coding over the past year</p>
+            <h2 className="mt-1 text-xl font-bold tracking-tight">GitHub Activity</h2>
+          </div>
+          <a href={site.socials.github} target="_blank" rel="noreferrer" className="text-sm text-muted hover:text-fg">
+            View profile ↗
+          </a>
+        </div>
+        <div className="mt-4">
+          <GitHubActivity />
+        </div>
       </div>
     </div>
   );
